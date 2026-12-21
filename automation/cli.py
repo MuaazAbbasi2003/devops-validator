@@ -34,7 +34,6 @@ def parse_arguments() -> argparse.Namespace:
         "--output",
         type=str,
         help="JSON report filename",
-        default="reports/report.json",
     )
 
     args = parser.parse_args()
