@@ -4,9 +4,12 @@ __pycache__/
 venv/
 .venv/
 env/
-
-# 2. Environment variable files (most likely to contain API keys/passwords)
+.pytest_cache/
+.mypy_cache/
 .coverage
+htmlcov/
+
+# 2. Environment variable files
 .env
 .env.*
 !.env.example
@@ -22,15 +25,16 @@ secrets.json
 *.key
 *.p12
 
+# 5. Build artifacts
+*.egg-info/
+dist/
+build/
 
-# Ignore environment files
-.env
-.env.*
+# 6. IDE / editor
+.idea/
+.vscode/
 
-# Ignore logs files
+# 7. Logs and generated reports
 logs/
 *.log
-.mypy_cache/
-__pycache__/
-.venv/
-.pytest_cache/
+reports/
