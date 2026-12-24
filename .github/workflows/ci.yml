@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13"]
 
     steps:
@@ -36,8 +36,27 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Run unit tests with coverage
+        run: python -m coverage run --branch --source=automation,main -m unittest discover -s tests -v
+
+      - name: Generate coverage reports
+        run: |
+          python -m coverage report -m
+          python -m coverage xml
+          python -m coverage html
+
+      - name: Upload coverage artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.os }}-python-${{ matrix.python-version }}
+          path: |
+            coverage.xml
+            htmlcov/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Enforce minimum coverage
+        run: python -m coverage report --fail-under=80
 
       - name: Run static type checking
         run: python -m mypy --strict automation main.py
